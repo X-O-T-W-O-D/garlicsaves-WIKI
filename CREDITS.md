@@ -2,7 +2,7 @@
 
 ## Handbook
 - **Created and written by:** [@mvknd](https://x.com/mvknd)
-- **Special thanks for valuable help and checking:** @NBA7 and @Yesch
+- **Special thanks for valuable help and checking:** @NBA7 and @yesch
 
 ## Material from others
 - Logo, error code list and colors: [HTOS-web](https://github.com/earthonion/HTOS-web) by earthonion (GPL-3.0)
