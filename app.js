@@ -64,7 +64,7 @@
   const page = (g, open) => `
     ${flow(g.id)}<p class="crumb"><a ${to('home')}>Help</a> / ${esc(group(g.g).t)}</p><h1 tabindex="-1">${esc(g.t)}</h1><p class="lead">${md(g.intro)}</p>
     ${g.url || g.menu ? `<div class="meta">${g.url ? `<a class="btn" href="${g.url}" target="_blank" rel="noopener">Open ${esc(g.url.replace(/^https:\/\/|\/$/g, ''))}</a><span>${AUTH[g.auth]}</span>` : ''}${g.menu ? `<span>In the app: <b>${esc(g.menu)}</b>${g.classic ? `, or <b>${esc(g.classic)}</b> in the “Garlic Classic” skin` : ''}</span>` : ''}</div>` : ''}
-    ${g.custom === 'codes' ? codesPage() : g.custom === 'account' ? accountPage() : ''}
+    ${g.custom === 'codes' ? codesPage() : g.custom === 'account' ? accountPage() : g.custom === 'downloads' ? downloadsPage(g) : ''}
     ${g.need ? `<section class="sec"><h2>What you need</h2>${list(g.need)}</section>` : ''}
     ${g.id === 'skins-privacy' || g.id === 'queue' ? tables(g) : ''}
     ${g.steps ? steps(g.id, g.steps, g.stepsTitle || 'Step by step') : ''}
@@ -93,6 +93,14 @@
   const codesPage = () => `<section class="sec"><h2><label for="codeq">Look up a code</label></h2><input class="codebox" id="codeq" type="search" aria-describedby="code-hint" autocomplete="off" autocapitalize="characters" autocorrect="off" enterkeyhint="search" spellcheck="false" placeholder="CE-107113-3 or a keyword"><p class="fine" id="code-hint">Enter a code or a keyword. Results appear as you type.</p><div id="coderes" aria-live="polite"></div></section>
     <section class="sec"><h2>Errors while transferring with GarlicTransfer</h2><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Code</th><th scope="col" role="columnheader">Meaning</th><th scope="col" role="columnheader">What to do</th></tr></thead><tbody role="rowgroup">${TRANSFER_CODES.map(c => codeRow('', c.codes[0], c.m, c.a, c.note)).join('')}</tbody></table></section>
     <section class="sec"><h2>Error codes related to saves</h2><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Code</th><th scope="col" role="columnheader">Meaning</th><th scope="col" role="columnheader">What to try</th></tr></thead><tbody role="rowgroup">${SAVE_CODES.map(c => codeRow(c[0], c[1], c[2] + (c[4] ? ' *' : ''), c[3])).join('')}</tbody></table><p class="fine">* The official list only has a technical name, and the meaning is derived from it. The solutions are general recommendations.</p></section>`;
+
+  const downloadsPage = g => `<section class="sec"><h2>Choose a language</h2>
+    <ul class="files">${g.files.map(([code, name, en, size]) => `
+      <li><a href="${ROOT}downloads/garlic-handbook-${code}.pdf" download>
+        <span><b lang="${code}">${esc(name)}</b>
+        <small>${name === en ? '' : esc(en) + ', '}PDF, ${esc(size)}</small></span>
+        <span class="download-label">Download</span>
+      </a></li>`).join('')}</ul></section>`;
 
   // Account ID check
   const accountPage = () => `<section class="sec"><h2><label for="accq">Your account ID</label></h2><input class="codebox" id="accq" aria-describedby="account-hint" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="40" placeholder="0123456789abcdef"><p class="fine" id="account-hint">Enter 16 hexadecimal characters or a 17–20 digit decimal ID. Your text stays in this browser.</p><div id="accres" aria-live="polite"></div></section>`;
@@ -271,10 +279,10 @@
   $('#close-menu').onclick = $('#shade').onclick = () => menu(false);
 
   // Navigation
-  $('#side').innerHTML = `<a class="brand" ${to('home')}><img src="${ROOT}garlic.svg" alt="">Garlic Handbook</a><a class="n" ${to('home')}>Search for help</a><a class="n" ${to('problems')}>All problems</a>` +
-    GROUPS.map(g => `<details data-g="${g.id}"><summary>${esc(g.t)}</summary>${GUIDES.filter(x => x.g === g.id).map(x => `<a class="n" ${to(x.id)}>${esc(x.s)}</a>`).join('')}</details>`).join('');
+  $('#side').innerHTML = `<a class="brand" ${to('home')}><img src="${ROOT}garlic.svg" alt="">Garlic Handbook</a><a class="n" ${to('home')}>Search for help</a><a class="n" ${to('problems')}>All problems</a><a class="n" ${to('download-guide')}>Download guide</a>` +
+    GROUPS.map(g => `<details data-g="${g.id}"><summary>${esc(g.t)}</summary>${GUIDES.filter(x => x.g === g.id && x.id !== "download-guide").map(x => `<a class="n" ${to(x.id)}>${esc(x.s)}</a>`).join('')}</details>`).join('');
   $('#notice').innerHTML = md(SITE.notice + ' ' + SITE.version);
-  $('#foot').innerHTML = `<a href="https://garlicsaves.com" target="_blank" rel="noopener">garlicsaves.com</a><a href="${SITE.discord}" target="_blank" rel="noopener">Discord</a><a href="https://github.com/earthonion/GarlicTransfer" target="_blank" rel="noopener">GitHub</a><a href="${ROOT}handbook.html">Full HTML handbook</a><a href="${ROOT}handbook.pdf" target="_blank" rel="noopener">Original PDF (Dec 26, 2026)</a><a ${to('about')}>Limits and sources</a>`;
+  $('#foot').innerHTML = `<a href="https://garlicsaves.com" target="_blank" rel="noopener">garlicsaves.com</a><a href="${SITE.discord}" target="_blank" rel="noopener">Discord</a><a href="https://github.com/earthonion/GarlicTransfer" target="_blank" rel="noopener">GitHub</a><a ${to('download-guide')}>Download guide</a><a href="${ROOT}handbook.html">Full HTML handbook</a><a ${to('about')}>Limits and sources</a>`;
 
   function route() {
     const id = current;

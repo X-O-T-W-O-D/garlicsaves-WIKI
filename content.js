@@ -11,7 +11,7 @@
 const SITE = {
   name: 'garlic handbook',
   notice: 'Community handbook by [@mvknd](https://x.com/mvknd), with help from @NBA7 and @Yesch. Hosted by GarlicSaves.',
-  version: 'Based on GarlicTransfer 0.4.31, as of 26 December 2026.',
+  version: 'Based on GarlicTransfer 0.4.32, as of 29 December 2026.',
   issues: 'https://github.com/earthonion/GarlicTransfer/issues',
   discord: 'https://discord.gg/WAjsqN5FUb',
   lookup: 'https://garlicsaves.com/tools/error-lookup',
@@ -109,7 +109,7 @@ const GUIDES = [
   extra: [
     { h: 'Priority prices', c: ['Pass', 'Price', 'Renewal'], r: [
       ['24 hours, up to 100 jobs', '$3', 'none'], ['30 days', '$5', 'monthly or one-time'], ['65 days', '$10', 'none'], ['120 days', '$15', 'none'], ['365 days', '$39.99', 'none']],
-      note: 'As of 26 December 2026. Check the [current price](https://garlicsaves.com/plans/priority) before you buy.' },
+      note: 'If you have a $5 one-time pass with more than 32 minutes left, open [Account](https://garlicsaves.com/account) to switch to monthly Priority for $0 today and unlock 25 GB of cloud backups. The first $5 renewal is due when the pass expires, then $5 monthly until canceled. As of 29 December 2026. Check the [current price](https://garlicsaves.com/plans/priority) before you buy.' },
     { h: 'What still works when the queue is closed', list: ['Editing and exporting saves that are already decrypted', '[[local-files]], [[history]] and all public lookup tools'] }],
   tip: 'Free pairing requests (PPR) have a separate limit over a rolling 12-hour period. Open [Account](https://garlicsaves.com/account) to see your allowance and when the next request becomes available.',
   probs: [
@@ -126,7 +126,7 @@ const GUIDES = [
       a: 'In GarlicTransfer, open **Settings** and click **Manage or cancel** next to **Priority Queue**. Otherwise the monthly subscription renews automatically.',
       k: ['cancel priority subscription', 'stop payment renewal', 'unsubscribe premium', 'manage subscription'] },
     { q: 'What does Priority cost?', st: 'queue',
-      a: 'From $3 for 24 hours (up to 100 jobs) to $39.99 for 365 days; 30 days cost $5. These prices are from 26 December 2026, so check the [current price](https://garlicsaves.com/plans/priority) before you buy.',
+      a: 'From $3 for 24 hours (up to 100 jobs) to $39.99 for 365 days; 30 days cost $5. These prices are from 29 December 2026, so check the [current price](https://garlicsaves.com/plans/priority) before you buy.',
       k: ['priority price cost', 'how much is premium', 'is garlicsaves free', 'pay to skip the queue faster'] }
   ], go: ['title-id', 'error-codes', 'jailbroken-ps5'] },
 
@@ -137,7 +137,7 @@ const GUIDES = [
   need: ['GarlicSaves account', 'GarlicTransfer from the [official download page](https://github.com/earthonion/GarlicTransfer/releases/latest)'],
   steps: ['Open **Settings → Oracle** and leave **Use remote oracle** on.', 'Click **Authorize this installation**.', 'Sign in through your browser and check that the code matches the one in the app.', 'Approve the request and return to the app.', 'Click **Save settings**.', 'Pair the PS5: [[locate-ps5]].'],
   tables: [{ h: 'Important settings', c: ['Setting', 'Meaning'], r: [
-    ['Save storage', 'Folder for your saves. Changing it does not move existing files.'], ['Saved accounts', 'Stores account IDs under names you choose'], ['Pairing waits up to', 'Increase this when the queue is long, 30 minutes at most'], ['Priority Queue', 'Paid priority access: [[queue]]'], ['Privacy and Skin', 'In the left sidebar: [[skins-privacy]]'], ['Language', 'Automatic, English or Simplified Chinese'], ['Proxy address', 'Only needed if your network requires a proxy']] }],
+    ['Save storage', 'Folder for your saves. If the library is empty after the update to 0.4.32, choose your previous GarlicTransfer folder here. Changing it does not move existing files.'], ['Saved accounts', 'Stores account IDs under names you choose'], ['Pairing waits up to', 'Increase this when the queue is long, 30 minutes at most'], ['Priority Queue', 'Paid priority access: [[queue]]'], ['Privacy and Skin', 'In the left sidebar: [[skins-privacy]]'], ['Language', 'Automatic, English, Simplified Chinese or Portuguese (Brazil)'], ['Proxy address', 'Only needed if your network requires a proxy']] }],
   warn: '**Security:** Never share the `config.ini` file. It can contain your access key.',
   probs: [
     { q: 'The browser does not open for authorization', st: 'setup', a: 'Click **Copy link** and open the address yourself.', k: ['browser does not open authorize', 'authorize installation nothing happens', 'login page doesnt open from app'] },
@@ -193,9 +193,9 @@ const GUIDES = [
   ], go: ['error-codes', 'save-missing'] },
 
 { id: 'guided-save', g: 'app', t: 'Guided Save', s: 'Guided Save',
-  intro: 'Guided Save backs up the old save, prepares the new one and helps with the upload, all on one page. New in version 0.4.31 as a desktop preview feature.',
+  intro: 'Guided Save backs up the old save, prepares the new one and helps with the upload, all on one page. It is a desktop feature, as of version 0.4.32.',
   k: ['guided save', 'easiest way to install a save', 'community save', 'beginner automatic replace save', 'use a downloaded 100% save'],
-  need: ['GarlicSaves account', 'PS5 on the same network', 'The game must already have a save on the PS5'],
+  need: ['GarlicSaves account (not needed if your own jailbroken PS5 does the work)', 'PS5 on the same network', 'The game must already have a save on the PS5'],
   steps: ['Open **Guided Save** and sign in to GarlicSaves with **Sign in**.', 'Click **Find PS5**, choose the console and use **Pair PS5** if needed.', 'Click **Read games from PS5**. When prompted, briefly press the PS5 power button.', 'Choose the game and user. **Show all games** also lists games without a matching community save.', 'Choose a community save or load your own file with **Import my own save**.', 'Click **Back up & prepare replacement**. The PS5 restarts after the backup.', 'Use **Open original backup** to check that the backup exists.', 'Click **Upload to PS5** and follow the prompts on the console.'],
   check: ['The game loads the new save and can save again.', 'Only then is it safe to delete the backup.'],
   tip: 'The backup is in the storage folder under “Guided Backups”. Save slots that the new save does not contain are carried over from the backup.',
@@ -322,7 +322,7 @@ const GUIDES = [
   k: ['create save from files', 'build new save', 'createsave blocks size', 'encrypt or create save which one'],
   need: ['`sce_sys` folder with `param.sfo` and `keystone`', 'Profile of the target account in the [Dashboard](https://garlicsaves.com/dashboard): [[resign|how to add one]]', 'Name and block count of a real save from the same edition'],
   steps: ['Open **Create Save** and choose the target profile.', 'Drop the folder with the decrypted files, including `sce_sys`.', 'Enter the **Save Name** exactly as in the real save. Upper and lower case must match too.', 'Enter the size in blocks, for example `96` or `0x60`. The allowed range is 32 to 327,680 blocks.', 'Normally leave **Ignore second-layer checks** off.', 'For PS5, also turn on **PS5 save**.', 'Click **Create Save** and wait for **done**.', 'Download the result and transfer it with GarlicTransfer: [[pc-to-ps5]].'],
-  tables: [{ h: 'Encrypt or Create Save?', c: ['Tool', 'When to use it', 'Success rate'], r: [['[[encrypt|Encrypt]]', 'You have a decrypted save with a valid `param.sfo`. The name and size are read from it.', '93%'], ['Create Save', 'You need to set the name and size yourself.', '53%']], note: 'According to the [GarlicSaves statistics](https://garlicsaves.com/stats), viewed on 26 December 2026. The rates change constantly.' }],
+  tables: [{ h: 'Encrypt or Create Save?', c: ['Tool', 'When to use it', 'Success rate'], r: [['[[encrypt|Encrypt]]', 'You have a decrypted save with a valid `param.sfo`. The name and size are read from it.', '93%'], ['Create Save', 'You need to set the name and size yourself.', '53%']], note: 'According to the [GarlicSaves statistics](https://garlicsaves.com/stats), viewed on 29 December 2026. The rates change constantly.' }],
   tip: 'Read the block count from the real save and use the **blocks** field, not the MB field. The conversion is not consistent in the source code.',
   probs: [
     { q: '“Invalid save name.”', st: 'website', a: 'Copy the folder name from a real save. Upper and lower case must match.', k: ['invalid save name', 'what save name to enter'] },
@@ -351,7 +351,7 @@ const GUIDES = [
   stepsTitle: 'In GarlicTransfer',
   steps: ['Start the installed game once with the target account and save. Download this dummy save: [[ps5-to-pc]].', '[[decrypt|Decrypt]] it and find the file `sce_sys/keystone`.', 'Open [[local-files]], choose your source save and click **More ▾ → ReRegion…**.', 'Enter the target Title ID under **Replace with**, click **Choose keystone…** and select the file.', 'Click **Apply**. Choose the target account and click **More ▾ → Resign**.', 'Upload the result: [[pc-to-ps5]].'],
   extra: [{ h: 'By hand, also for PS4', steps: ['Decrypt the source save and the dummy save, both with their `sce_sys` folder.', 'In the dummy save, replace the game files with those from the source save. Do not touch its `sce_sys` folder.', '[[encrypt|Encrypt]] the dummy save for the target account.'] }],
-  warn: '**The page garlicsaves.com/reregion does not work:** it showed an error (404) on 26 December 2026. Use one of the methods here.',
+  warn: '**The page garlicsaves.com/reregion does not work:** it showed an error (404) on 29 December 2026. Use one of the methods here.',
   probs: [
     { q: 'The save is from another region', st: 'game', top: 1, a: ['Find the Title ID of the installed game: [[title-id]].', 'Compare it with the Title ID of the save. If they differ, follow [[region]] to change it.', 'Not every game accepts saves from another edition.'], k: ['save from different region', 'us save on european game', 'eu disc us save', 'title id does not match installed game', 'wrong region', 'save for another version of the game ppsa'] },
     { q: '“Choose the target region keystone…”', st: 'edit', a: 'With **Use remote oracle** on, the keystone is required. Without it, it is optional. You find it as `sce_sys/keystone` in a decrypted save that the installed game created.', k: ['choose the target region keystone', 'what is keystone where', 'keystone required'] },
@@ -502,6 +502,28 @@ const GUIDES = [
   ], go: ['jailbroken-ps5', 'programs'] },
 
 /* Background */
+{ id: 'download-guide', g: 'more', t: 'Download guide', s: 'Download guide',
+  intro: 'Read or print the 35-page handbook in 13 languages. These PDFs reflect the 29 December 2026 edition. For current limits, see [[queue|Free queue and priority]]. The PDFs describe an older daily job limit.',
+  k: ['download handbook pdf', 'download guide', 'pdf', 'download pdf', 'handbook as pdf', 'print the handbook', 'handbook in another language', 'german spanish french portuguese arabic chinese korean japanese translation'],
+  custom: 'downloads',
+  // Language code, name, name in English, file size. The files are downloads/garlic-handbook-<code>.pdf
+  files: [
+    ['en', 'English', 'English', '3.7 MB'],
+    ['de', 'Deutsch', 'German', '4.2 MB'],
+    ['es', 'Español', 'Spanish', '4.2 MB'],
+    ['fr', 'Français', 'French', '4.4 MB'],
+    ['nl', 'Nederlands', 'Dutch', '4.2 MB'],
+    ['pt', 'Português', 'Portuguese', '4.3 MB'],
+    ['tr', 'Türkçe', 'Turkish', '4.5 MB'],
+    ['ru', 'Русский', 'Russian', '4.8 MB'],
+    ['uk', 'Українська', 'Ukrainian', '4.5 MB'],
+    ['ar', 'العربية', 'Arabic', '2.6 MB'],
+    ['ja', '日本語', 'Japanese', '2.8 MB'],
+    ['zh', '简体中文', 'Chinese', '6.5 MB'],
+    ['ko', '한국어', 'Korean', '4.6 MB']
+  ],
+  probs: [], go: [] },
+
 { id: 'terms', g: 'more', t: 'Key terms', s: 'Key terms',
   intro: 'The words you will meet in the guides.',
   k: ['what does it mean glossary terms', 'what is sdimg', 'what is sce_sys', 'what is jailbreak', 'what is title id', 'what is ofw'],
@@ -532,7 +554,7 @@ const GUIDES = [
       ['[Save Decrypters](https://bucanero.github.io/save-decrypters/)', 'Removes a game’s own encryption: [[save-decrypters]]', 'no'],
       ['[uesave](https://trumank.github.io/uesave/)', 'Edits Unreal Engine saves: [[unreal-editor]]', 'no']] }],
   extra: [{ h: 'Download safely', list: ['Only download programs from the linked project pages.', 'On GitHub, open **Releases** and choose the file for your system.', 'Be careful with copies that have a similar name. Several exist for Save Garage.', 'Never paste commands that strangers send you.'] }],
-  warn: '**Not tested:** The programs in the first table and Save Garage were not run. The details come from their project pages (26 December 2026).',
+  warn: '**Not tested:** The programs in the first table and Save Garage were not run. The details come from their project pages (29 December 2026).',
   probs: [
     { q: 'How do I edit a GTA 6 save?', st: 'edit', a: ['[Save Garage](https://github.com/NotHGM/save-garage) edits story mode saves of GTA VI and transfers them itself. No jailbreak is needed. It was not tested for this handbook.', 'If you decrypt and encrypt by hand, keep the `chives.dat` file in the folder.', 'Only download it from the linked project page. Several copies with a similar name exist.'], k: ['edit gta 6 save', 'gta vi save editor money', 'gta 6 save garage', 'chives dat'] }
   ], go: ['unreal-editor', 'apollo', 'save-decrypters'] },
@@ -541,11 +563,11 @@ const GUIDES = [
   intro: 'What this handbook is based on, and what could not be checked.',
   k: ['who made this handbook', 'is this official', 'sources', 'rules privacy policy'],
   extra: [
-    { h: 'What was tried out', list: ['Public GarlicSaves tools: the search examples in this handbook, the param.sfo viewer with a test file and the Update Lookup with a store link. The Entitlement Dumper was not used.', 'Apollo Save Patcher: a test code applied to a test file.', 'GarlicTransfer 0.4.31: the menus and dialogs in the developer’s preview with a simulated console.'] },
+    { h: 'What was tried out', list: ['Public GarlicSaves tools: the search examples in this handbook, the param.sfo viewer with a test file and the Update Lookup with a store link. The Entitlement Dumper was not used.', 'Apollo Save Patcher: a test code applied to a test file.', 'GarlicTransfer: the menus and dialogs of version 0.4.31 in the developer’s preview with a simulated console. For version 0.4.32, only the release notes and the source code were checked.'] },
     { h: 'What could not be tried', list: ['Nothing was tested on a real PS5 or PS4, so no real save was transferred.', 'Pages behind the sign-in were not accessible. Their button names come from the public source code and may differ slightly.', '“Extract Backup Saves” is not included in the source code: [[backup-extract]].'] },
     { h: 'Rules and privacy', list: ['Only use saves that you own or are allowed to use.', 'Volunteers process free jobs. Do not upload private documents or passwords.', 'Never share the `config.ini` file. It can contain your access key.'] },
-    { h: 'Sources', list: ['[earthonion on GitHub](https://github.com/earthonion), developer of GarlicSaves and GarlicTransfer', '[Public GarlicSaves tools](https://garlicsaves.com/tools) and [statistics](https://garlicsaves.com/stats), opened on 26 December 2026', '[GarlicSaves technical documentation](https://garlicsaves.com/api/docs)', '[Website source code](https://github.com/earthonion/HTOS-web), also the source of the error code list', '[GarlicTransfer 0.4.31 instructions and source code](https://github.com/earthonion/GarlicTransfer/tree/v0.4.31)', '[Garlic SaveMgr](https://github.com/earthonion/garlic-savemgr), [Apollo Save Patcher](https://bucanero.github.io/apollo-patcher/) and [Save Decrypters](https://bucanero.github.io/save-decrypters/)', '[Privacy policy](https://garlicsaves.com/privacy) and [disclaimer](https://garlicsaves.com/disclaimer)'] }],
-  tip: 'This handbook was compiled by [@mvknd](https://x.com/mvknd). It is not affiliated with GarlicSaves, GarlicTransfer or Sony. Its colors and font are based on garlicsaves.com.',
+    { h: 'Sources', list: ['[earthonion on GitHub](https://github.com/earthonion), developer of GarlicSaves and GarlicTransfer', '[Public GarlicSaves tools](https://garlicsaves.com/tools) and [statistics](https://garlicsaves.com/stats), opened on 29 December 2026', '[GarlicSaves technical documentation](https://garlicsaves.com/api/docs)', '[Website source code](https://github.com/earthonion/HTOS-web), also the source of the error code list', '[GarlicTransfer 0.4.32 instructions and source code](https://github.com/earthonion/GarlicTransfer/tree/v0.4.32)', '[Garlic SaveMgr](https://github.com/earthonion/garlic-savemgr), [Apollo Save Patcher](https://bucanero.github.io/apollo-patcher/) and [Save Decrypters](https://bucanero.github.io/save-decrypters/)', '[Privacy policy](https://garlicsaves.com/privacy) and [disclaimer](https://garlicsaves.com/disclaimer)'] }],
+  tip: 'This handbook was compiled by [@mvknd](https://x.com/mvknd). GarlicSaves hosts this community guide. Its colors and font are based on garlicsaves.com.',
   thanks: 'Created and written by [@mvknd](https://x.com/mvknd). Special thanks to @NBA7 and @Yesch for their valuable help and checking.',
   probs: [], go: ['backup-extract', 'programs'] }
 ];
