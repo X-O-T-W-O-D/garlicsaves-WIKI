@@ -1,7 +1,7 @@
 /*
    Garlic handbook: credits
    Created and written by @mvknd (https://x.com/mvknd)
-   Special thanks to @NBA7 and @Yesch for their valuable help and checking
+   Special thanks to @NBA7 and @yesch for their valuable help and checking
    Full list: CREDITS.md
 */
 // All handbook content lives here. To change a text, edit it here and nowhere else.
@@ -10,7 +10,7 @@
 
 const SITE = {
   name: 'garlic handbook',
-  notice: 'Community handbook by [@mvknd](https://x.com/mvknd), with help from @NBA7 and @Yesch. Hosted by GarlicSaves.',
+  notice: 'Community handbook by [@mvknd](https://x.com/mvknd), with help from @NBA7 and @yesch. Hosted by GarlicSaves.',
   version: 'Based on GarlicTransfer 0.4.32, as of 29 December 2026.',
   issues: 'https://github.com/earthonion/GarlicTransfer/issues',
   discord: 'https://discord.gg/WAjsqN5FUb',
@@ -98,7 +98,7 @@ const GUIDES = [
   intro: 'Every job and every transfer needs a console that does the processing. That is why it can take a while or be temporarily unavailable.',
   k: ['free queue closed', 'priority price cost', 'how many jobs per day', 'job waits long time', 'volunteer consoles'],
   tables: [{ h: 'Your three options', c: ['Option', 'What you get', 'Limits'], r: [
-    ['Free queue', 'Processing by volunteers’ consoles', 'The queue closes temporarily when full. Check your account for pairing limits.'],
+    ['Free queue', 'Processing by volunteers’ consoles', '15 pairing requests (PPR) per 12 hours. The queue closes temporarily when full.'],
     ['Priority', 'Processing by GarlicSaves itself, even when the free queue is closed', '15 jobs per minute, paid'],
     ['Your own jailbroken PS5', 'Processing on your home network: [[jailbroken-ps5]]', 'Needs suitable firmware']] }],
   stepsTitle: 'Check the status',
@@ -111,7 +111,7 @@ const GUIDES = [
       ['24 hours, up to 100 jobs', '$3', 'none'], ['30 days', '$5', 'monthly or one-time'], ['65 days', '$10', 'none'], ['120 days', '$15', 'none'], ['365 days', '$39.99', 'none']],
       note: 'If you have a $5 one-time pass with more than 32 minutes left, open [Account](https://garlicsaves.com/account) to switch to monthly Priority for $0 today and unlock 25 GB of cloud backups. The first $5 renewal is due when the pass expires, then $5 monthly until canceled. As of 29 December 2026. Check the [current price](https://garlicsaves.com/plans/priority) before you buy.' },
     { h: 'What still works when the queue is closed', list: ['Editing and exporting saves that are already decrypted', '[[local-files]], [[history]] and all public lookup tools'] }],
-  tip: 'Free pairing requests (PPR) have a separate limit over a rolling 12-hour period. Open [Account](https://garlicsaves.com/account) to see your allowance and when the next request becomes available.',
+  tip: 'Free pairing requests (PPR) have a separate limit over a rolling 12-hour period: 15 ppr_derive per 12 hours. Open [Account](https://garlicsaves.com/account) to see your allowance and when the next request becomes available.',
   probs: [
     { q: 'The free queue is closed', st: 'queue', top: 1,
       a: ['Check the status: click the **GarlicSaves** badge at the bottom of the app’s sidebar, or open [garlicsaves.com/stats](https://garlicsaves.com/stats).', 'Wait. The queue closes temporarily when it is full, and the app tells you when it opens again.', 'If you can’t wait, Priority works while the free queue is closed, and so does [[jailbroken-ps5|your own jailbroken PS5]].'],
@@ -119,9 +119,9 @@ const GUIDES = [
     { q: 'My job waits a long time', st: 'queue', top: 1,
       a: 'Free jobs run on volunteers’ consoles, so waiting is normal when many people are using them. See how many jobs are waiting at [garlicsaves.com/stats](https://garlicsaves.com/stats). For faster processing, see [[queue|Priority and your own PS5]].',
       k: ['job stuck queued', 'job pending waiting forever', 'resign taking too long', 'decrypt stuck at queued', 'encrypt never finishes', 'status stays queued running', 'how long does it take slow'] },
-    { q: 'I reached the daily limit', st: 'queue',
-      a: 'If you hit the free pairing limit, check [Account](https://garlicsaves.com/account) for the next available time. Each request drops out of the count after 12 hours. If the free save queue is full, check [service status](https://garlicsaves.com/stats) for reopening.',
-      k: ['daily limit reached 30 jobs', 'daily limit reached 50 jobs', 'how many free jobs do i get', 'how many free jobs per day', 'too many jobs today', 'how many saves per day', 'limit exceeded'] },
+    { q: 'I reached the free limit', st: 'queue',
+      a: 'Free pairing requests (PPR) are limited to 15 per 12 hours. Check [Account](https://garlicsaves.com/account) for the next available time. Each request drops out of the count after 12 hours. If the free save queue is full, check [service status](https://garlicsaves.com/stats) for reopening. [[queue|Priority]] has a limit of 15 jobs per minute instead, and with [[jailbroken-ps5|your own jailbroken PS5]] the free limit does not apply.',
+      k: ['daily limit reached', 'ppr limit reached', 'ppr_derive limit 12 hours', 'free pairing request limit', 'daily limit reached 30 jobs', 'daily limit reached 50 jobs', 'how many free jobs do i get', 'how many free jobs per day', 'too many jobs today', 'how many saves per day', 'limit exceeded'] },
     { q: 'I want to cancel Priority', st: 'queue',
       a: 'In GarlicTransfer, open **Settings** and click **Manage or cancel** next to **Priority Queue**. Otherwise the monthly subscription renews automatically.',
       k: ['cancel priority subscription', 'stop payment renewal', 'unsubscribe premium', 'manage subscription'] },
@@ -248,7 +248,7 @@ const GUIDES = [
   need: ['Jailbroken PS5 on the same network as the PC', 'A running ELF loader on port 9021', 'Firmware no higher than **Maximum JB firmware** in Settings (13.60 by default)'],
   steps: ['Open **Settings → Oracle → Set up a jailbroken PS5…**.', 'Enter the IP address of the jailbroken PS5.', 'Click **Test**. The app sends its helper program and checks whether it answers.', 'Click **Use this PS5 for keys**.', 'In [[locate-ps5|Locate PS5]], mark this console in the **JB** column and your normal PS5 in the **OFW** column.', 'To switch back, click **Go back to GarlicSaves** in the same window.'],
   tables: [{ h: 'Ports on the jailbroken PS5', c: ['Port', 'Purpose'], r: [['9021', 'Receives the helper program (ELF loader)'], ['9022', 'Creates transfer keys'], ['9023', 'Decrypts, encrypts and re-signs'], ['9024', 'Stops the helper program']] }],
-  tip: 'The app installs nothing permanently on this PS5. Your files stay on your home network, and you can process saves locally.',
+  tip: 'The app installs nothing permanently on this PS5. Your files stay on your home network, and the free limit (15 PPR per 12 hours) does not apply.',
   probs: [
     { q: '“closed the connection without keys”', st: 'setup', a: 'The helper is not running. Click **Test** again or turn **Use remote oracle** back on.', k: ['closed the connection without keys', 'jailbroken ps5 no keys', 'helper not running'] },
     { q: 'The console cannot be marked as JB', st: 'setup', a: 'Its firmware is higher than **Maximum JB firmware** in Settings.', k: ['cannot mark console as jb', 'jb checkbox disabled', 'maximum jb firmware'] },
@@ -273,7 +273,7 @@ const GUIDES = [
   need: ['Free GarlicSaves account', 'Account ID of the target account', 'Encrypted save, with the `.bin` file for PS4'],
   steps: ['Create an account at [garlicsaves.com/register](https://garlicsaves.com/register) and sign in. Do not use your PSN password.', 'Find the account ID: copy a PS4 save to a USB drive. The folder name under `PS4/SAVEDATA/` is the account ID. **If it has only 15 characters, put a 0 at the front.** Without a PS4, GarlicTransfer shows the ID of a downloaded save. You can check it here: [[account-id]].', 'In the [Dashboard](https://garlicsaves.com/dashboard), enter a profile name and the account ID, then click **Add Profile**.', 'Open **Resign**, choose the target profile and upload the save. A ZIP file also works.', 'Click **Start Resign** and wait on the job page until the status shows **done**.', 'Click **Download Result** and store the file right away.', 'Transfer it to the PS5 with GarlicTransfer: [[pc-to-ps5]].'],
   check: ['The Title ID exactly matches the game installed on the target PS5.', 'The file is still encrypted. Never put decrypted folders on the PS5.'],
-  tip: 'Check [service status](https://garlicsaves.com/stats) for free queue availability. The website needs the 16-character account ID, not the PSN name.',
+  tip: 'Free pairing requests for transfers (PPR) are limited to 15 per 12 hours. Check [service status](https://garlicsaves.com/stats) for free queue availability. The website needs the 16-character account ID, not the PSN name.',
   probs: [
     { q: '“Account belongs to a different user”', st: 'game', top: 1, a: 'In the [Dashboard](https://garlicsaves.com/dashboard), choose **Swap Endian** for the profile, then re-sign the save again. This swaps the byte order of the ID.', k: ['account belongs to a different user', 'save belongs to another user', 'wrong user owner of save', 'swap endian byte order reversed', 'save is from a different account'] },
     { q: 'How do I find my account ID?', st: 'website', top: 1, a: ['**With a PS4:** copy a PS4 save to a USB drive. The folder name under `PS4/SAVEDATA/` is the account ID.', '**Without a PS4:** download a save with GarlicTransfer ([[ps5-to-pc]]). The app shows the ID of a downloaded save.', 'The website needs the 16-character form (0–9, a–f). **If it has only 15 characters, put a 0 at the front.** It is not your PSN name.', 'Not sure? Paste it into the [[account-id|account ID check]].'], k: ['find my account id', 'lost ps4 how to get account id', 'where is my psn account id', 'what is account id', 'how to get account id ps5', 'get psn id', 'where do i get the 16 digit id'] },
@@ -503,24 +503,24 @@ const GUIDES = [
 
 /* Background */
 { id: 'download-guide', g: 'more', t: 'Download guide', s: 'Download guide',
-  intro: 'Read or print the 35-page handbook in 13 languages. These PDFs reflect the 29 December 2026 edition. For current limits, see [[queue|Free queue and priority]]. The PDFs describe an older daily job limit.',
+  intro: 'Read or print the 35-page handbook in 13 languages. These PDFs reflect the 29 December 2026 edition, with the current limits and prices.',
   k: ['download handbook pdf', 'download guide', 'pdf', 'download pdf', 'handbook as pdf', 'print the handbook', 'handbook in another language', 'german spanish french portuguese arabic chinese korean japanese translation'],
   custom: 'downloads',
   // Language code, name, name in English, file size. The files are downloads/garlic-handbook-<code>.pdf
   files: [
-    ['en', 'English', 'English', '3.7 MB'],
+    ['en', 'English', 'English', '3.9 MB'],
     ['de', 'Deutsch', 'German', '4.2 MB'],
     ['es', 'Español', 'Spanish', '4.2 MB'],
-    ['fr', 'Français', 'French', '4.4 MB'],
-    ['nl', 'Nederlands', 'Dutch', '4.2 MB'],
+    ['fr', 'Français', 'French', '4.2 MB'],
+    ['nl', 'Nederlands', 'Dutch', '4.3 MB'],
     ['pt', 'Português', 'Portuguese', '4.3 MB'],
-    ['tr', 'Türkçe', 'Turkish', '4.5 MB'],
+    ['tr', 'Türkçe', 'Turkish', '4.6 MB'],
     ['ru', 'Русский', 'Russian', '4.8 MB'],
-    ['uk', 'Українська', 'Ukrainian', '4.5 MB'],
-    ['ar', 'العربية', 'Arabic', '2.6 MB'],
-    ['ja', '日本語', 'Japanese', '2.8 MB'],
+    ['uk', 'Українська', 'Ukrainian', '4.6 MB'],
+    ['ar', 'العربية', 'Arabic', '2.7 MB'],
+    ['ja', '日本語', 'Japanese', '2.9 MB'],
     ['zh', '简体中文', 'Chinese', '6.5 MB'],
-    ['ko', '한국어', 'Korean', '4.6 MB']
+    ['ko', '한국어', 'Korean', '4.8 MB']
   ],
   probs: [], go: [] },
 
@@ -568,7 +568,7 @@ const GUIDES = [
     { h: 'Rules and privacy', list: ['Only use saves that you own or are allowed to use.', 'Volunteers process free jobs. Do not upload private documents or passwords.', 'Never share the `config.ini` file. It can contain your access key.'] },
     { h: 'Sources', list: ['[earthonion on GitHub](https://github.com/earthonion), developer of GarlicSaves and GarlicTransfer', '[Public GarlicSaves tools](https://garlicsaves.com/tools) and [statistics](https://garlicsaves.com/stats), opened on 29 December 2026', '[GarlicSaves technical documentation](https://garlicsaves.com/api/docs)', '[Website source code](https://github.com/earthonion/HTOS-web), also the source of the error code list', '[GarlicTransfer 0.4.32 instructions and source code](https://github.com/earthonion/GarlicTransfer/tree/v0.4.32)', '[Garlic SaveMgr](https://github.com/earthonion/garlic-savemgr), [Apollo Save Patcher](https://bucanero.github.io/apollo-patcher/) and [Save Decrypters](https://bucanero.github.io/save-decrypters/)', '[Privacy policy](https://garlicsaves.com/privacy) and [disclaimer](https://garlicsaves.com/disclaimer)'] }],
   tip: 'This handbook was compiled by [@mvknd](https://x.com/mvknd). GarlicSaves hosts this community guide. Its colors and font are based on garlicsaves.com.',
-  thanks: 'Created and written by [@mvknd](https://x.com/mvknd). Special thanks to @NBA7 and @Yesch for their valuable help and checking.',
+  thanks: 'Created and written by [@mvknd](https://x.com/mvknd). Special thanks to @NBA7 and @yesch for their valuable help and checking.',
   probs: [], go: ['backup-extract', 'programs'] }
 ];
 

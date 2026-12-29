@@ -2,7 +2,7 @@
 
 [Read the wiki](https://wiki.garlicsaves.com/) · [Suggest a correction](https://github.com/earthonion/garlicsaves-wiki/issues/new) · [Credits](CREDITS.md)
 
-Community guides and troubleshooting for GarlicSaves and GarlicTransfer. Created by [@mvknd](https://x.com/mvknd) with help from @NBA7 and @Yesch.
+Community guides and troubleshooting for GarlicSaves and GarlicTransfer. Created by [@mvknd](https://x.com/mvknd) with help from @NBA7 and @yesch.
 
 ## Improve a guide
 
