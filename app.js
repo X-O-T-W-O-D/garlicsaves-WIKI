@@ -274,6 +274,44 @@
       ($('#q') || $('#barq')).focus();
     }
   });
+  // Keep native details behavior when motion is reduced or unsupported.
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const moving = new Map();
+  const finishMotion = () => {
+    for (const [details, animation] of moving) {
+      for (const effect of details.getAnimations({subtree: true})) effect.finish();
+      animation.onfinish();
+    }
+  };
+  calm.addEventListener('change', finishMotion);
+  document.addEventListener('click', e => {
+    const details = e.target.closest('summary')?.parentElement;
+    if (details?.tagName !== 'DETAILS' || calm.matches || !details.animate) return;
+    e.preventDefault();
+    const from = details.offsetHeight;
+    const open = !details.open || details.classList.contains('closing');
+    moving.get(details)?.cancel();
+    details.open = open;
+    const to = details.offsetHeight;
+    details.open = true;
+    details.classList.toggle('closing', !open);
+    details.style.overflow = 'hidden';
+    const timing = { duration: Math.min(420, 220 + Math.abs(to - from) * .5), easing: 'cubic-bezier(.35,.1,.2,1)' };
+    if (open) {
+      for (const child of [...details.children].slice(1)) {
+        child.animate([{ opacity: 0, transform: 'translateY(-8px)' }, { opacity: 1, transform: 'none' }], timing);
+      }
+    }
+    const animation = details.animate([{ height: from + 'px' }, { height: to + 'px' }], timing);
+    moving.set(details, animation);
+    animation.onfinish = () => {
+      if (moving.get(details) !== animation) return;
+      moving.delete(details);
+      details.style.overflow = '';
+      details.open = open;
+      details.classList.remove('closing');
+    };
+  });
   desktop.addEventListener('change', () => menu(false));
   menuButton.onclick = () => menu(true);
   $('#close-menu').onclick = $('#shade').onclick = () => menu(false);
@@ -286,6 +324,7 @@
 
   function route() {
     const id = current;
+    finishMotion();
     menu(false); run++;
     const a = Finder.byId(id), g = guide(id) || (a?.kind === 'problem' && a.guide), go = GOALS.find(x => x.id === id);
     if (go) store(sessionStorage, 'gh-goal', go.id);
@@ -306,7 +345,7 @@
   }
   // Print all answers, open or not
   let closed = [];
-  addEventListener('beforeprint', () => { closed = [...main.querySelectorAll('details:not([open])')]; closed.forEach(d => d.open = true); });
+  addEventListener('beforeprint', () => { finishMotion(); closed = [...main.querySelectorAll('details:not([open])')]; closed.forEach(d => d.open = true); });
   addEventListener('afterprint', () => closed.forEach(d => d.open = false));
 
   document.querySelectorAll('link[rel*=icon]').forEach(x => { x.href = x.href; });
