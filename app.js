@@ -317,10 +317,10 @@
   $('#close-menu').onclick = $('#shade').onclick = () => menu(false);
 
   // Navigation
-  $('#side').innerHTML = `<a class="brand" ${to('home')}><img src="${ROOT}garlic.svg" alt="">Garlic Handbook</a><a class="n" ${to('home')}>Search for help</a><a class="n" ${to('problems')}>All problems</a><a class="n" ${to('download-guide')}>Download guide</a>` +
-    GROUPS.map(g => `<details data-g="${g.id}"><summary>${esc(g.t)}</summary>${GUIDES.filter(x => x.g === g.id && x.id !== "download-guide").map(x => `<a class="n" ${to(x.id)}>${esc(x.s)}</a>`).join('')}</details>`).join('');
+  $('#side').innerHTML = `<a class="brand" ${to('home')}><img src="${ROOT}garlic.svg" alt="">Garlic Handbook</a><a class="n" ${to('home')}>Search for help</a><a class="n" ${to('problems')}>All problems</a>` +
+    GROUPS.map(g => `<details data-g="${g.id}"><summary>${esc(g.t)}</summary>${GUIDES.filter(x => x.g === g.id).map(x => `<a class="n" ${to(x.id)}>${esc(x.s)}</a>`).join('')}</details>`).join('');
   $('#notice').innerHTML = md(SITE.notice + ' ' + SITE.version);
-  $('#foot').innerHTML = `<a href="https://garlicsaves.com" target="_blank" rel="noopener">garlicsaves.com</a><a href="${SITE.discord}" target="_blank" rel="noopener">Discord</a><a href="https://github.com/earthonion/GarlicTransfer" target="_blank" rel="noopener">GitHub</a><a ${to('download-guide')}>Download guide</a><a href="${ROOT}handbook.html">Full HTML handbook</a><a ${to('about')}>Limits and sources</a>`;
+  $('#foot').innerHTML = `<a href="https://garlicsaves.com" target="_blank" rel="noopener">garlicsaves.com</a><a href="${SITE.discord}" target="_blank" rel="noopener">Discord</a><a href="https://github.com/earthonion/GarlicTransfer" target="_blank" rel="noopener">GitHub</a><a href="${ROOT}handbook.html">Full HTML handbook</a><a ${to('about')}>Limits and sources</a>`;
 
   function route() {
     const id = current;
